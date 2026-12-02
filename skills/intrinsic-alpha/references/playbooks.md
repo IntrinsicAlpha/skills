@@ -99,3 +99,12 @@ Keep it factual, separate data from interpretation, and end without a buy or sel
 - `ask_intrinsic_alpha` with a self-contained question, such as "For NVIDIA (NASDAQ:NVDA), what drives the system DCF value and what are the main risks to those assumptions?"
 - It costs one AI prompt. If the user did not ask for Intrinsic Alpha's analysis and data tools can answer, use those instead.
 - Pass its source links through.
+
+## Review my filing notes
+
+**Trigger:** "What did I note in Apple's 10-K?", "Summarize my filing highlights", "Which risks did I flag?"
+
+- `get_my_filing_notes` with the ticker, or without one for recent notes across all stocks. It is free.
+- Group items by filing (form and filing date). Quote each highlighted passage, then the user's notes on it, and say where a passage is cited (`citedIn`).
+- Link each item's `readerUrl` so the user can reopen the passage in the filing.
+- These are the user's own notes, not Intrinsic Alpha's analysis. Add context from the data tools only if the user asks.

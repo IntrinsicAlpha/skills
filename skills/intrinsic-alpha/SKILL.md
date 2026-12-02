@@ -1,6 +1,6 @@
 ---
 name: intrinsic-alpha
-description: Stock valuation and fundamental research with the Intrinsic Alpha MCP server. Use when the user asks whether a U.S.-listed stock is undervalued or overvalued, wants its intrinsic value, DCF, or margin of safety, asks about financial statements, revenue or free cash flow trends, analyst estimates, price targets, ratings, peers, revenue segments, Piotroski F-Score or Altman Z-Score, or wants to compare companies. Covers tool selection, plan-allowance budgeting, interpreting DCF output, and citing figures with report links. Also helps connect the server when its tools are missing.
+description: Stock valuation and fundamental research with the Intrinsic Alpha MCP server. Use when the user asks whether a U.S.-listed stock is undervalued or overvalued, wants its intrinsic value, DCF, or margin of safety, asks about financial statements, revenue or free cash flow trends, analyst estimates, price targets, ratings, peers, revenue segments, Piotroski F-Score or Altman Z-Score, wants to compare companies, or asks about their own SEC filing highlights and notes. Covers tool selection, plan-allowance budgeting, interpreting DCF output, and citing figures with report links. Also helps connect the server when its tools are missing.
 license: MIT
 metadata:
   author: Intrinsic Alpha
@@ -32,6 +32,7 @@ If they are missing, do not invent figures. Tell the user the server is not conn
 | `get_peers` | Competitors with their comparison figures | Free |
 | `get_revenue_segments` | Revenue by product line or geography | Free |
 | `get_financial_scores` | Piotroski F-Score and Altman Z-Score with their inputs | Free |
+| `get_my_filing_notes` | The user's own SEC filing highlights and notes from the website's filing reader | Free |
 | `get_usage` | Plan and remaining weekly allowances | Free |
 | `get_intrinsic_value` | System DCF: intrinsic value, price, margin of safety, each model; renders a card | **1 weekly unlock per new ticker** |
 | `ask_intrinsic_alpha` | Written analysis from Intrinsic Alpha's research agent, with sources | **1 weekly AI prompt per answer** |
@@ -92,3 +93,4 @@ Prefer `get_peers` and `get_stock_snapshot` for each name. Value each one only a
 - **Weekly limit reached:** report the plan, reset time, and `upgradeUrl`. Tickers unlocked earlier this week still work.
 - **HTTP 429:** the server allows 120 requests per user per minute. Wait for `retry-after` and batch fewer parallel calls.
 - **`ask_intrinsic_alpha` timed out or failed:** the prompt was not charged. Answer from the data tools instead.
+- **`get_my_filing_notes` returned no items:** the account has no filing highlights or notes yet. They are made in the filing reader on the website, which needs a Premium or Unlimited plan. Do not invent notes.

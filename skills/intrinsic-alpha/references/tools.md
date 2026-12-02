@@ -154,6 +154,27 @@ Runs the same research agent as Ask AI on the website. It reads Intrinsic Alpha'
 - The agent uses the system DCF only for tickers the account unlocked this week, and asking never spends an unlock.
 - At most two questions run at once per user.
 
+## get_my_filing_notes (free)
+
+The signed-in account's own highlights and notes from the website's SEC filing reader, newest first. It reads only this account's data and uses no allowance.
+
+| Argument | Type | Default |
+|---|---|---|
+| `ticker` | string, ticker or company name | optional |
+| `exchange` | string | optional |
+| `limit` | integer 1–50 | 20 |
+
+Without `ticker`, it lists the most recent items across all stocks. Returns `stock` (null without a ticker), `count`, `truncated`, and `items`. Each item has:
+
+- `type`: `highlight` (a highlighted passage, with any notes written on it) or `note` (a general note on the filing).
+- `ticker`, `exchange`, `companyName`, and `filing` (`accession`, `form`, `filedOn`).
+- `quote`: the highlighted passage; null for a general note.
+- `notes`: `text` and `createdAt` for each note.
+- `citedIn`: where the passage is cited as evidence, as `targetType` (`dcf_assumption`, `analysis_question`, or `line_item`) and `targetKey`.
+- `createdAt` and `readerUrl`, which opens the filing at the passage.
+
+An empty list means the account has not annotated any filings. Highlighting and notes need a Premium or Unlimited plan on the website.
+
 ## get_usage (free)
 
 Returns:

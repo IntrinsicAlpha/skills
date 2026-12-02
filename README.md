@@ -138,7 +138,7 @@ Ask Intrinsic Alpha what drives NVIDIA's DCF value and where the risks are.
 
 ## Tools
 
-Twelve tools on one account. Data tools are free; valuations and AI answers use the same weekly allowances as the website.
+Thirteen tools on one account. Data tools are free; valuations and AI answers use the same weekly allowances as the website.
 
 | Tool | What it returns | Cost |
 |---|---|---|
@@ -151,6 +151,7 @@ Twelve tools on one account. Data tools are free; valuations and AI answers use 
 | `get_peers` | Competitors with comparison figures | Free |
 | `get_revenue_segments` | Revenue by product line or geography | Free |
 | `get_financial_scores` | Piotroski F-Score and Altman Z-Score with inputs | Free |
+| `get_my_filing_notes` | Your own SEC filing highlights and notes from the website's filing reader | Free |
 | `get_usage` | Your plan and remaining weekly allowances | Free |
 | `get_intrinsic_value` | System DCF: intrinsic value, price, margin of safety, and five models, as an **interactive card** | 1 weekly unlock per new ticker |
 | `ask_intrinsic_alpha` | Written analysis from Intrinsic Alpha's research agent, with sources (EN, ES, or DE) | 1 weekly AI prompt |
@@ -171,7 +172,7 @@ Without guidance, an assistant tends to call the expensive tool for every ticker
 - **Reads DCF correctly:** it explains margin of safety, the verdict bands, the five models (IA fair value, FCFF, FCFF before capex, FCFE, net income), and how much they disagree.
 - **Quotes, doesn't recompute:** it uses the server's formatted values, period labels, and currencies.
 - **Cites sources:** every answer links the Intrinsic Alpha report so you can check the figures and change the assumptions.
-- **Playbooks:** quick valuation, full research brief, peer comparison, trends, estimates, revenue mix, and a financial health screen. See [`references/playbooks.md`](skills/intrinsic-alpha/references/playbooks.md).
+- **Playbooks:** quick valuation, full research brief, peer comparison, trends, estimates, revenue mix, a financial health screen, and a review of your filing notes. See [`references/playbooks.md`](skills/intrinsic-alpha/references/playbooks.md).
 
 ## Privacy and security
 
@@ -179,7 +180,7 @@ Read the full [privacy policy](https://intrinsicalpha.com/privacy-policy).
 
 - Every call runs as you, with your plan's limits. Connecting does not add a separate allowance.
 - Nothing happens without approval. Each app goes through Intrinsic Alpha's sign-in and consent screen, which shows the app's name and where you return.
-- The tools read market data and your plan usage. They never read your watchlists, journal, notes, or saved DCF scenarios. Approved apps can see your name and email.
+- The tools read market data, your plan usage, and, through `get_my_filing_notes`, your own SEC filing highlights and the notes you wrote on them. They never read your watchlists, other journal entries, or saved DCF scenarios. Approved apps can see your name and email.
 - Coverage: companies listed on U.S. exchanges, including foreign issuers and ADRs listed there.
 
 ## FAQ
